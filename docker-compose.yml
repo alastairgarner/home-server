@@ -8,6 +8,7 @@ include:
   - brain/docker-compose.yml
   - silverbullet/docker-compose.yml
   - workspace/docker-compose.yml
+  - ns-reader/docker-compose.yml
 
 volumes:
   backups:
