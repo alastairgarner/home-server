@@ -1,0 +1,47 @@
+# Native Traefik configuration, installed at /etc/traefik/traefik.yaml.
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+  websecure:
+    address: ":443"
+    http:
+      tls:
+        certResolver: myresolver
+        domains:
+          - main: affablegecko.net
+            sans:
+              - "*.affablegecko.net"
+          - main: rpi.affablegecko.net
+            sans:
+              - "*.rpi.affablegecko.net"
+
+providers:
+  docker:
+    endpoint: unix:///var/run/docker.sock
+    network: services_default
+    exposedByDefault: false
+  file:
+    directory: /etc/traefik/dynamic
+    watch: true
+
+api:
+  dashboard: true
+
+certificatesResolvers:
+  myresolver:
+    acme:
+      email: garneralastair@gmail.com
+      storage: /var/lib/traefik/acme.json
+      caServer: https://acme-v02.api.letsencrypt.org/directory
+      dnsChallenge:
+        provider: cloudflare
+        resolvers:
+          - "1.1.1.1:53"
+          - "1.0.0.1:53"
+
+log:
+  level: INFO

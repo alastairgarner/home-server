@@ -1,0 +1,35 @@
+http:
+  routers:
+    t3:
+      rule: Host(`t3.rpi.affablegecko.net`)
+      entryPoints:
+        - websecure
+      middlewares:
+        - private-access
+      service: t3
+      tls:
+        certResolver: myresolver
+    traefik:
+      rule: Host(`traefik.rpi.affablegecko.net`)
+      entryPoints:
+        - websecure
+      middlewares:
+        - private-access
+      service: api@internal
+      tls:
+        certResolver: myresolver
+  middlewares:
+    private-access:
+      ipAllowList:
+        # Use the connection's remote address, not client-supplied forwarding headers.
+        sourceRange:
+          - "127.0.0.1/32"
+          - "::1/128"
+          - "192.168.1.0/24"
+          - "100.64.0.0/10"
+          - "fd7a:115c:a1e0::/48"
+  services:
+    t3:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:3773

@@ -1,5 +1,5 @@
+# Traefik runs natively via traefik.service; see traefik/native/README.md.
 include:
-  - traefik/docker-compose.yml
   - dozzle/docker-compose.yml
   - pihole/docker-compose.yml
   - photoprism/docker-compose.yml

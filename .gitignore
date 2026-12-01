@@ -3,6 +3,9 @@ happy
 
 .DS_Store
 
+# Legacy Traefik runtime data (includes private ACME certificate/account keys).
+/traefik/traefik/
+
 # Private Markdown Brain authentication config (hashes only).
 /brain/.local/
 
